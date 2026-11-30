@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { exigirEntrenador } from "@/lib/auth";
-import { obtenerCliente } from "@/lib/datos";
+import { contarSinLeer, obtenerCliente } from "@/lib/datos";
 import { calcularEdad } from "@/lib/nutrition/edad";
 import { NOMBRE_OBJETIVO } from "@/lib/nutrition/tipos";
 import { Insignia } from "@/components/ui";
@@ -10,7 +10,7 @@ import Pestanas from "@/components/Pestanas";
 export default async function LayoutCliente({ children, params }: LayoutProps<"/clientes/[id]">) {
   await exigirEntrenador();
   const { id } = await params;
-  const c = await obtenerCliente(id);
+  const [c, sinLeer] = await Promise.all([obtenerCliente(id), contarSinLeer(true)]);
   if (!c) notFound();
   const base = `/clientes/${id}`;
   return (
@@ -34,7 +34,9 @@ export default async function LayoutCliente({ children, params }: LayoutProps<"/
           { ruta: "", texto: "Resumen" },
           { ruta: "/progreso", texto: "Progreso" },
           { ruta: "/comidas", texto: "Comidas" },
+          { ruta: "/entrenamiento", texto: "Entrenamiento" },
           { ruta: "/calculadora", texto: "Calculadora" },
+          { ruta: "/mensajes", texto: sinLeer[id] ? `Mensajes (${sinLeer[id]})` : "Mensajes" },
           { ruta: "/historial", texto: "Historial" },
           { ruta: "/ficha", texto: "Ficha" },
         ]}

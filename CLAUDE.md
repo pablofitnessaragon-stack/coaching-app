@@ -54,6 +54,17 @@ comentarios del código y documentación están en **español**. Unidades: kg, c
   `alimentos_propios`. Las kcal se calculan en el servidor (`diario-acciones.ts`) y se guardan ya calculadas
   en `comidas_registradas` (el historial no cambia). Tipo de día en `dias_diario`; si no está, se deduce de
   `entrenamientos` (módulo de entrenamiento) o se usa el primero del plan. Cálculos en `nutrition/diario.ts`.
+- **Entrenamiento (fuerza y cardio):** biblioteca común de 173 ejercicios en código
+  (`src/lib/entrenamiento/biblioteca-datos.ts`, de free-exercise-db, dominio público, textos en español) con
+  2 fotos por ejercicio en `public/ejercicios/<id>/` que se alternan para verse animadas. El entrenador
+  puede crear `ejercicios_propios` (id `p:<uuid>`, con enlace de YouTube opcional), `plantillas_entrenamiento`
+  y `entrenamientos` por cliente y día (bloques fuerza/cardio en JSON, validados con `esquemaSesion` en
+  `rutina.ts`). El cliente solo lee sus entrenos y apunta lo hecho con `registrar_entreno()` (hechos,
+  sensación 1-5, comentario, terminado). Un día "es de entreno" si hay fila en `entrenamientos`.
+- **Mensajes:** tabla `mensajes` (una conversación por cliente, con `tema` y `fecha` opcionales para notas
+  ligadas a objetivos, dieta, entreno o un día concreto). Autor y remitente los pone la base de datos; nadie
+  edita; solo el entrenador borra; "leído" con `marcar_mensajes_leidos`. El cliente tiene "notas rápidas"
+  (`src/lib/mensajes.ts`) en el portal. Las pantallas se refrescan solas cada 20 s (sin tiempo real).
 - **Datos de ejemplo:** 4 clientes ficticios (`src/lib/ejemplos.ts`), marcados `es_ejemplo`.
 
 ## Fases
