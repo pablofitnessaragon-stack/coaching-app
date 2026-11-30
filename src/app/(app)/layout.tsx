@@ -19,6 +19,12 @@ export default async function LayoutApp({ children }: LayoutProps<"/">) {
               <Link href="/ajustes" className="rounded-lg px-3 py-1.5 hover:bg-slate-100">Ajustes</Link>
             </nav>
           )}
+          {u.rol === "cliente" && (
+            <nav className="flex gap-1 text-sm font-medium">
+              <Link href="/portal" className="rounded-lg px-3 py-1.5 hover:bg-slate-100">Inicio</Link>
+              <Link href="/portal/comidas" className="rounded-lg px-3 py-1.5 hover:bg-slate-100">Comidas</Link>
+            </nav>
+          )}
           <form action={cerrarSesion} className="ml-auto">
             <button className="rounded-lg px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-100">Salir</button>
           </form>
