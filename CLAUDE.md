@@ -46,6 +46,13 @@ comentarios del código y documentación están en **español**. Unidades: kg, c
   con báscula/DEXA). El % de grasa se ESTIMA con la fórmula de la Marina (`nutrition/grasa.ts`, cuello +
   cintura + cadera en mujeres + altura) al mostrarlo, no se guarda. En el alta, la báscula manda sobre la estimación. Las apunta el entrenador en Progreso
   o el cliente (portal, políticas ya puestas); las del formulario de alta pasan aquí al crear la ficha.
+- **Entrenamiento (fuerza y cardio):** biblioteca común de 173 ejercicios en código
+  (`src/lib/entrenamiento/biblioteca-datos.ts`, de free-exercise-db, dominio público, textos en español) con
+  2 fotos por ejercicio en `public/ejercicios/<id>/` que se alternan para verse animadas. El entrenador
+  puede crear `ejercicios_propios` (id `p:<uuid>`, con enlace de YouTube opcional), `plantillas_entrenamiento`
+  y `entrenamientos` por cliente y día (bloques fuerza/cardio en JSON, validados con `esquemaSesion` en
+  `rutina.ts`). El cliente solo lee sus entrenos y apunta lo hecho con `registrar_entreno()` (hechos,
+  sensación 1-5, comentario, terminado). Un día "es de entreno" si hay fila en `entrenamientos`.
 - **Mensajes:** tabla `mensajes` (una conversación por cliente, con `tema` y `fecha` opcionales para notas
   ligadas a objetivos, dieta, entreno o un día concreto). Autor y remitente los pone la base de datos; nadie
   edita; solo el entrenador borra; "leído" con `marcar_mensajes_leidos`. El cliente tiene "notas rápidas"

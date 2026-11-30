@@ -6,6 +6,8 @@ import { RITMO_POR_DEFECTO } from "@/lib/nutrition/peso";
 import { NOMBRE_OBJETIVO } from "@/lib/nutrition/tipos";
 import GraficaPeso from "@/components/GraficaPeso";
 import TablaObjetivos from "@/components/TablaObjetivos";
+import { obtenerEntrenos } from "@/lib/entrenamiento/datos";
+import { NOMBRE_TIPO, resumenSesion } from "@/lib/entrenamiento/rutina";
 import Conversacion from "@/components/Conversacion";
 import FormMensaje from "@/components/FormMensaje";
 import { hoyIso } from "@/components/ui";
@@ -36,9 +38,11 @@ export default async function Portal() {
     );
   }
 
-  const [pesos, planes, mensajes, sinLeer] = await Promise.all([
+  const hoy = hoyIso();
+  const [pesos, planes, entrenosHoy, mensajes, sinLeer] = await Promise.all([
     obtenerPesos([ficha.id]),
     obtenerPlanes([ficha.id], true),
+    obtenerEntrenos(ficha.id, hoy, hoy),
     obtenerMensajes(ficha.id),
     contarSinLeer(false),
   ]);
@@ -52,6 +56,22 @@ export default async function Portal() {
         <h1 className="titulo">Hola, {ficha.nombre}</h1>
         <p className="text-sm text-slate-500">Objetivo: {NOMBRE_OBJETIVO[ficha.objetivo]}</p>
       </div>
+      <Link href="/portal/entrenamiento" className="tarjeta block space-y-1 hover:border-marca-500">
+        <div className="flex items-center justify-between">
+          <h2 className="subtitulo">Entreno de hoy</h2>
+          <span className="text-sm font-semibold text-marca-700">Ver →</span>
+        </div>
+        {entrenosHoy.length === 0 ? (
+          <p className="text-sm text-slate-500">Hoy toca descanso 😌</p>
+        ) : (
+          entrenosHoy.map((e) => (
+            <p key={e.id} className="text-sm">
+              {e.completado_en ? "✅" : "🏋️"} <span className="font-semibold">{e.titulo}</span>
+              <span className="text-slate-500"> · {NOMBRE_TIPO[e.tipo]} · ≈ {resumenSesion(e.ejercicios).duracionMin} min</span>
+            </p>
+          ))
+        )}
+      </Link>
       <section className="tarjeta space-y-3">
         <div className="flex items-center gap-2">
           <h2 className="subtitulo">Habla con tu entrenador</h2>
