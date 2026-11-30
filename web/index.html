@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pablo Fitness | Entrenamiento y nutrición online</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Pablo Aragón, entrenador personal online. Rutina y dieta hechas para ti, tu propia app de seguimiento y revisión cada semana.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Pablo Fitness | Entrenamiento y nutrición online">
+<meta property="og:description" content="Saca tu mejor versión: rutina, dieta y seguimiento semanal en tu propia app.">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="preload" href="fuentes/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="envoltorio">
+    <a class="marca" href="#inicio">PABLO<span>FITNESS</span></a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#app">La app</a>
+      <a href="#a-medida">A tu medida</a>
+      <a href="#un-dia">Un día</a>
+      <a href="#incluye">Qué incluye</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="boton boton-borde acceso" href="https://coaching-app-eight-bice.vercel.app/login" target="_blank" rel="noopener">Acceso clientes</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- ============ PORTADA: foto a pantalla completa ============ -->
+<section class="portada">
+  <picture class="portada-foto">
+    <img src="img/hero.jpg" alt="Pablo entrenando press de pecho con mancuernas" width="900" height="1600" fetchpriority="high">
+  </picture>
+  <div class="envoltorio portada-texto">
+    <p class="quien">Pablo Aragón, entrenador personal online</p>
+    <h1><span class="linea">Saca tu</span><span class="linea">mejor</span><span class="linea">versión.</span></h1>
+    <p class="entradilla">Entreno y nutrición hechos para ti, en tu propia app, y yo revisándolo contigo cada semana.</p>
+    <div class="acciones">
+      <a class="boton" href="#contacto">Empezar ahora</a>
+      <a class="boton boton-borde" href="#un-dia">Ver un día de ejemplo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FRASE QUE SE ILUMINA AL BAJAR ============ -->
+<section class="manifiesto" aria-label="En pocas palabras">
+  <div class="envoltorio">
+    <p class="iluminar" id="iluminar">Tu entrenador en el bolsillo. Tu rutina, tu dieta y tu progreso en una sola app. Sin PDFs perdidos en WhatsApp ni dietas de copiar y pegar. Un plan que cambia cuando cambias tú.</p>
+  </div>
+</section>
+
+<!-- ============ LA APP (móvil con pestañas) ============ -->
+<section class="seccion" id="app" aria-labelledby="t-app">
+  <div class="envoltorio app">
+    <div class="app-texto">
+      <h2 id="t-app">Todo en tu móvil</h2>
+      <p class="entradilla">Tienes tu propio acceso privado. Toca cada pestaña para ver lo que hay dentro.</p>
+      <div class="pestanas" role="tablist" aria-label="Pantallas de la app">
+        <button role="tab" id="p-progreso" aria-controls="pantalla" aria-selected="true" data-img="img/app-progreso.jpg" data-alt="Gráfica de peso con la media de 7 días bajando">
+          <b>Tu progreso</b><span>Peso de cada día, media semanal y el ritmo que buscamos, en la misma gráfica.</span>
+        </button>
+        <button role="tab" id="p-entreno" aria-controls="pantalla" aria-selected="false" data-img="img/app-entreno.jpg" data-alt="Entreno del día: Torso A con 6 ejercicios">
+          <b>El entreno de hoy</b><span>Ejercicios con fotos, series, repeticiones y descansos. Marcas lo que haces.</span>
+        </button>
+        <button role="tab" id="p-comidas" aria-controls="pantalla" aria-selected="false" data-img="img/app-comidas.jpg" data-alt="Diario de comidas con barras de calorías y macros del día">
+          <b>Lo que comes</b><span>En gramos o a ojo (un puñado, una palma). Ves cuánto te falta del día.</span>
+        </button>
+        <button role="tab" id="p-mensajes" aria-controls="pantalla" aria-selected="false" data-img="img/app-mensajes.jpg" data-alt="Conversación con el entrenador">
+          <b>Hablas conmigo</b><span>Una duda, un día complicado, un ejercicio que molesta. Me escribes y te contesto.</span>
+        </button>
+      </div>
+      <p class="aviso-ejemplo">Capturas reales de la app con clientes de ejemplo.</p>
+    </div>
+    <div class="telefono" aria-live="polite">
+      <img id="pantalla" role="tabpanel" src="img/app-progreso.jpg" alt="Gráfica de peso con la media de 7 días bajando" width="540" height="830">
+    </div>
+  </div>
+</section>
+
+<!-- ============ A TU MEDIDA ============ -->
+<section class="seccion" id="a-medida" aria-labelledby="t-medida">
+  <div class="envoltorio">
+    <div class="cabeza">
+      <h2 id="t-medida">Tu plan, según tu vida real</h2>
+      <p class="entradilla">Antes de empezar me cuentas cómo es tu día a día. Con eso monto el plan. Toca cada punto.</p>
+    </div>
+    <div class="medida">
+      <details open>
+        <summary>Dónde entrenas</summary>
+        <p>Gimnasio completo, unas mancuernas en casa o un hotel de viaje. La rutina se hace con lo que tienes, y si cambias de sitio se cambia la rutina, no tu progreso.</p>
+      </details>
+      <details>
+        <summary>Lesiones y molestias</summary>
+        <p>Si algo te duele, lo sé desde el primer día. Elijo ejercicios que no lo agraven y vamos subiendo con cabeza.</p>
+      </details>
+      <details>
+        <summary>Tu objetivo</summary>
+        <p>Perder grasa, ganar músculo, recomposición o rendir más en tu deporte. Cada uno lleva sus calorías, su reparto de macros y su ritmo semanal.</p>
+      </details>
+      <details>
+        <summary>Tu experiencia</summary>
+        <p>Si empiezas de cero, técnica primero. Si llevas años, más volumen e intensidad. Avanzas a tu ritmo, no al de una plantilla.</p>
+      </details>
+      <details>
+        <summary>Lo que te gusta comer</summary>
+        <p>Comidas que te gustan, las que no, alergias, si eres vegetariano, cuántas veces comes al día y a qué hora. Una dieta que no disfrutas no dura.</p>
+      </details>
+      <details>
+        <summary>Tus horarios</summary>
+        <p>Turnos, niños, viajes. Me dices qué días puedes entrenar y cuánto tiempo tienes, y el plan encaja ahí.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UN DÍA CON TU PLAN (interactivo) ============ -->
+<section class="seccion" id="un-dia" aria-labelledby="t-dia">
+  <div class="envoltorio">
+    <div class="cabeza">
+      <h2 id="t-dia">Un día con tu plan</h2>
+      <p class="entradilla">Elige un día de la semana. Mira cómo cambian el entreno y lo que comes: los días de entreno llevan más hidratos y la proteína se mantiene.</p>
+    </div>
+
+    <div class="dias" role="tablist" aria-label="Días de la semana">
+      <button role="tab" data-dia="0" aria-selected="true"><b>L</b><small>Torso</small></button>
+      <button role="tab" data-dia="1" aria-selected="false"><b>M</b><small>Descanso</small></button>
+      <button role="tab" data-dia="2" aria-selected="false"><b>X</b><small>Pierna</small></button>
+      <button role="tab" data-dia="3" aria-selected="false"><b>J</b><small>Descanso</small></button>
+      <button role="tab" data-dia="4" aria-selected="false"><b>V</b><small>Torso</small></button>
+      <button role="tab" data-dia="5" aria-selected="false"><b>S</b><small>Pierna</small></button>
+      <button role="tab" data-dia="6" aria-selected="false"><b>D</b><small>Descanso</small></button>
+    </div>
+
+    <div class="dia-panel" role="tabpanel" aria-live="polite">
+      <div class="dia-comida">
+        <p class="dia-tipo" id="dia-tipo">Día de entreno</p>
+        <p class="dia-kcal"><strong id="dia-kcal">2293</strong> kcal</p>
+        <div class="macros">
+          <div class="macro"><span>Proteína</span><b id="m-p">204 g</b><div class="pista"><i id="b-p" style="width:100%"></i></div></div>
+          <div class="macro"><span>Hidratos</span><b id="m-c">202 g</b><div class="pista"><i id="b-c" style="width:100%"></i></div></div>
+          <div class="macro"><span>Grasa</span><b id="m-g">74 g</b><div class="pista"><i id="b-g" style="width:100%"></i></div></div>
+        </div>
+        <p class="aviso-ejemplo">Cálculo real para un cliente ficticio en pérdida de grasa. Tus cifras salen de tus datos.</p>
+      </div>
+      <div class="dia-entreno">
+        <h3 id="dia-titulo">Torso A</h3>
+        <p class="dia-nota" id="dia-nota">Calienta 5-10 min y haz 2 series de aproximación en el primer ejercicio.</p>
+        <ol class="ejercicios" id="ejercicios"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CÓMO FUNCIONA ============ -->
+<section class="seccion" id="como-funciona" aria-labelledby="t-como">
+  <div class="envoltorio">
+    <div class="cabeza">
+      <h2 id="t-como">Cómo empezamos</h2>
+      <p class="entradilla">Desde que me escribes hasta tu primera revisión, en una semana.</p>
+    </div>
+    <ol class="pasos">
+      <li>
+        <h3>Me escribes</h3>
+        <p>Por WhatsApp. Me cuentas tu objetivo y vemos si encajamos. Sin compromiso.</p>
+      </li>
+      <li>
+        <h3>Rellenas el cuestionario</h3>
+        <p>Te mando un enlace y lo rellenas desde el móvil en unos 10 minutos: horarios, comidas, lesiones, medidas.</p>
+      </li>
+      <li>
+        <h3>Te preparo el plan</h3>
+        <p>Calculo tus calorías y macros por tipo de día, te monto la dieta y la rutina, y te doy acceso a tu app.</p>
+      </li>
+      <li>
+        <h3>Revisamos cada semana</h3>
+        <p>Miro tu media de peso, no el dato de un día suelto, y cómo te has sentido. Si hace falta, ajustamos.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ QUÉ INCLUYE ============ -->
+<section class="seccion" id="incluye" aria-labelledby="t-incluye">
+  <div class="envoltorio incluye">
+    <div class="cabeza">
+      <h2 id="t-incluye">Qué incluye</h2>
+      <p class="entradilla">Un único plan, completo. Sin extras escondidos.</p>
+    </div>
+    <div class="plan">
+      <h3>Entreno + nutrición + seguimiento</h3>
+      <ul class="lista-check">
+        <li>Rutina personalizada, con cada ejercicio explicado con fotos</li>
+        <li>Dieta con tus calorías y macros, distintas en días de entreno y de descanso</li>
+        <li>Tu propia app para ver el plan y apuntar peso, comidas y entrenos</li>
+        <li>Revisión cada semana de tu progreso</li>
+        <li>Ajustes de calorías o entreno cuando hace falta, explicados</li>
+        <li>Contacto directo conmigo en la app y por WhatsApp</li>
+        <li>Tus datos privados y en servidores de la Unión Europea</li>
+      </ul>
+      <a class="boton boton-grande" href="#contacto">Empezar ahora</a>
+      <p class="ayuda">Precio y plazas disponibles: te lo cuento por WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOBRE MÍ ============ -->
+<section class="seccion" id="sobre-mi" aria-labelledby="t-sobre">
+  <div class="envoltorio sobre">
+    <img src="img/pablo.jpg" alt="Pablo en el gimnasio" width="800" height="1067" loading="lazy">
+    <div class="texto">
+      <h2 id="t-sobre">Sobre mí</h2>
+      <p>Soy Pablo, entrenador personal. Trabajo online con pocas personas a la vez porque cada plan lo reviso yo, cada semana, con tus datos delante.</p>
+      <p>No creo en dietas de copiar y pegar ni en rutinas de revista. Creo en entender por qué comes lo que comes, entrenar con un plan y ajustar con calma cuando el cuerpo responde distinto a lo esperado.</p>
+      <p>Si quieres dejar de empezar de cero cada lunes, escríbeme y vemos si encajamos.</p>
+      <p class="firma">Pablo Aragón</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREGUNTAS ============ -->
+<section class="seccion" id="preguntas" aria-labelledby="t-preguntas">
+  <div class="envoltorio">
+    <div class="cabeza"><h2 id="t-preguntas">Preguntas</h2></div>
+    <div class="preguntas">
+      <details>
+        <summary>¿Qué pasa después de escribirte?</summary>
+        <p>Te contesto, hablamos de tu objetivo y, si encajamos, te mando el cuestionario. En unos días tienes tu plan y tu acceso a la app.</p>
+      </details>
+      <details>
+        <summary>¿Puedo entrenar sin gimnasio?</summary>
+        <p>Sí. La rutina se adapta a lo que tengas: gimnasio, unas mancuernas en casa o solo tu peso corporal.</p>
+      </details>
+      <details>
+        <summary>¿Sirve si soy principiante?</summary>
+        <p>Sí. Empezamos por la técnica y con ejercicios sencillos, y vamos subiendo poco a poco. Cada ejercicio tiene fotos de cómo se hace.</p>
+      </details>
+      <details>
+        <summary>¿Tengo que pesar todo lo que como?</summary>
+        <p>No. Puedes apuntar en gramos si quieres precisión, o a ojo con medidas caseras (un puñado, una palma, un puño, una cucharada). La app calcula los macros por ti.</p>
+      </details>
+      <details>
+        <summary>¿Cómo hablo contigo?</summary>
+        <p>Por los mensajes de la app, donde puedes ligar la duda a un día o a una comida, y por WhatsApp para lo urgente.</p>
+      </details>
+      <details>
+        <summary>¿Y si me voy de viaje o tengo una semana mala?</summary>
+        <p>Me avisas y adaptamos la semana: rutina con lo que tengas a mano y una dieta más flexible. Una semana mala no tira el plan.</p>
+      </details>
+      <details>
+        <summary>¿Qué pasa con mis datos?</summary>
+        <p>Tus datos de salud son privados: solo los vemos tú y yo. Se guardan en servidores de la Unión Europea, cumpliendo el RGPD, y puedes pedir una copia o que se borren cuando quieras.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="contacto" id="contacto" aria-labelledby="t-contacto">
+  <div class="envoltorio">
+    <div class="cabeza">
+      <h2 id="t-contacto">Cuéntame tu objetivo</h2>
+      <p class="entradilla">Rellena esto y se abre WhatsApp con el mensaje ya escrito. Te contesto yo personalmente.</p>
+    </div>
+    <form class="formulario" id="form-contacto" novalidate>
+      <label for="c-nombre">Nombre
+        <input id="c-nombre" name="nombre" autocomplete="given-name" required>
+      </label>
+      <label for="c-objetivo">Objetivo
+        <select id="c-objetivo" name="objetivo">
+          <option>Perder grasa</option>
+          <option>Ganar músculo</option>
+          <option>Recomposición</option>
+          <option>Rendimiento</option>
+          <option>Aún no lo sé</option>
+        </select>
+      </label>
+      <label for="c-mensaje">Algo más que quieras contarme (opcional)
+        <textarea id="c-mensaje" name="mensaje" placeholder="Por ejemplo: entreno 3 días, trabajo a turnos, me cuesta cenar bien…"></textarea>
+      </label>
+      <button class="boton" type="submit">Escribir por WhatsApp</button>
+      <p class="ayuda estado" id="c-estado" role="status" hidden></p>
+      <p class="ayuda">O escríbeme directamente al <a href="https://wa.me/34603651896" target="_blank" rel="noopener">+34 603 651 896</a>.</p>
+      <p class="aviso-legal-form">Tus datos solo los uso para contestarte. Al enviarlo pasan por WhatsApp. Más información en la <a href="privacidad.html">política de privacidad</a>.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<a class="flotante" href="#contacto">Empezar ahora</a>
+
+<footer class="pie">
+  <div class="envoltorio">
+    <span>© <span id="anio">2026</span> Pablo Fitness. Entrenamiento y nutrición online.</span>
+    <nav aria-label="Enlaces legales">
+      <a href="aviso-legal.html">Aviso legal</a>
+      <a href="privacidad.html">Privacidad</a>
+      <a href="cookies.html">Cookies</a>
+      <a href="https://coaching-app-eight-bice.vercel.app/login" target="_blank" rel="noopener">Acceso clientes</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // ===== CAMBIAR AQUÍ =====
+  // Tu número de WhatsApp con prefijo de España y sin espacios.
+  const WHATSAPP = "34603651896";
+  // ========================
+
+  const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("anio").textContent = new Date().getFullYear();
+
+  /* ---------- Frase que se ilumina palabra a palabra al bajar ---------- */
+  const frase = document.getElementById("iluminar");
+  const palabras = frase.textContent.trim().split(/\s+/);
+  frase.innerHTML = palabras.map((p) => `<span>${p}</span>`).join(" ");
+  const spans = frase.querySelectorAll("span");
+  function iluminar() {
+    const r = frase.getBoundingClientRect();
+    const alto = innerHeight;
+    // 0 cuando la frase entra por abajo, 1 cuando llega a un tercio de la pantalla
+    const avance = Math.min(1, Math.max(0, (alto - r.top) / (alto * 0.6 + r.height * 0.6)));
+    const encendidas = Math.round(avance * spans.length);
+    spans.forEach((s, i) => s.classList.toggle("on", i < encendidas));
+  }
+  if (sinMovimiento) spans.forEach((s) => s.classList.add("on"));
+  else { addEventListener("scroll", iluminar, { passive: true }); addEventListener("resize", iluminar); iluminar(); }
+
+  /* ---------- Pestañas del móvil ---------- */
+  const pestanas = [...document.querySelectorAll(".pestanas [role=tab]")];
+  const pantalla = document.getElementById("pantalla");
+  let auto = null;
+  function mostrar(btn) {
+    pestanas.forEach((b) => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+    pantalla.classList.remove("entra"); void pantalla.offsetWidth;
+    pantalla.src = btn.dataset.img; pantalla.alt = btn.dataset.alt;
+    pantalla.classList.add("entra");
+  }
+  pestanas.forEach((b) => b.addEventListener("click", () => { clearInterval(auto); auto = null; mostrar(b); }));
+  // Va pasando sola cada 4 s hasta que la persona toca una pestaña
+  if (!sinMovimiento) {
+    auto = setInterval(() => {
+      const i = pestanas.findIndex((b) => b.getAttribute("aria-selected") === "true");
+      mostrar(pestanas[(i + 1) % pestanas.length]);
+    }, 4000);
+  }
+
+  /* ---------- Un día con tu plan ---------- */
+  // Mismas cifras y rutinas que usa la app (cliente de ejemplo en pérdida de grasa)
+  const ENTRENO = { tipo: "Día de entreno", kcal: 2293, p: 204, c: 202, g: 74 };
+  const DESCANSO = { tipo: "Día de descanso", kcal: 1996, p: 204, c: 127, g: 74 };
+  const TORSO = {
+    titulo: "Torso A",
+    nota: "Calienta 5-10 min y haz 2 series de aproximación en el primer ejercicio.",
+    ejercicios: [
+      ["press-de-banca-con-barra", "Press de banca con barra", "4 × 6-8", "descanso 2:30"],
+      ["remo-con-barra", "Remo con barra", "4 × 8-10", "descanso 2 min"],
+      ["press-inclinado-con-mancuernas", "Press inclinado con mancuernas", "3 × 10-12", "descanso 1:30"],
+      ["jalon-al-pecho-agarre-abierto", "Jalón al pecho agarre abierto", "3 × 10-12", "descanso 1:30"],
+      ["elevaciones-laterales", "Elevaciones laterales", "3 × 12-15", "descanso 1 min"],
+      ["face-pull", "Face pull", "3 × 15", "descanso 1 min"],
+    ],
+  };
+  const PIERNA = {
+    titulo: "Pierna A",
+    nota: "Controla la bajada (2-3 s) en sentadilla y peso muerto rumano.",
+    ejercicios: [
+      ["sentadilla-con-barra", "Sentadilla con barra", "4 × 6-8", "descanso 3 min"],
+      ["peso-muerto-rumano", "Peso muerto rumano", "3 × 8-10", "descanso 2 min"],
+      ["prensa-de-piernas", "Prensa de piernas", "3 × 10-12", "descanso 1:30"],
+      ["curl-femoral-tumbado", "Curl femoral tumbado", "3 × 12", "descanso 1 min"],
+      ["elevacion-de-gemelos-de-pie", "Elevación de gemelos de pie", "4 × 12-15", "descanso 1 min"],
+      ["plancha", "Plancha", "3 × 40 s", "descanso 45 s"],
+    ],
+  };
+  const LIBRE = {
+    titulo: "Descanso activo",
+    nota: "Hoy no toca gimnasio. Camina: tu objetivo son 8.000-10.000 pasos. Menos hidratos, la misma proteína.",
+    ejercicios: [],
+  };
+  const SEMANA = [[ENTRENO, TORSO], [DESCANSO, LIBRE], [ENTRENO, PIERNA], [DESCANSO, LIBRE], [ENTRENO, TORSO], [ENTRENO, PIERNA], [DESCANSO, LIBRE]];
+
+  const $ = (id) => document.getElementById(id);
+  const lista = $("ejercicios");
+  function pintarDia(n) {
+    const [comida, sesion] = SEMANA[n];
+    $("dia-tipo").textContent = comida.tipo;
+    $("dia-kcal").textContent = comida.kcal;
+    $("m-p").textContent = comida.p + " g"; $("m-c").textContent = comida.c + " g"; $("m-g").textContent = comida.g + " g";
+    // Barras respecto al día de entreno
+    $("b-p").style.width = (comida.p / ENTRENO.p * 100) + "%";
+    $("b-c").style.width = (comida.c / ENTRENO.c * 100) + "%";
+    $("b-g").style.width = (comida.g / ENTRENO.g * 100) + "%";
+    $("dia-titulo").textContent = sesion.titulo;
+    $("dia-nota").textContent = sesion.nota;
+    lista.innerHTML = sesion.ejercicios.map(([id, nombre, series, descanso]) => `
+      <li>
+        <span class="foto-ej"><img src="img/ejercicios/${id}/0.jpg" alt="" width="480" height="320" loading="lazy"><img src="img/ejercicios/${id}/1.jpg" alt="" width="480" height="320" loading="lazy"></span>
+        <span class="ej-texto"><b>${nombre}</b><span>${series}, ${descanso}</span></span>
+      </li>`).join("");
+    lista.hidden = sesion.ejercicios.length === 0;
+  }
+  const botonesDia = [...document.querySelectorAll(".dias [role=tab]")];
+  botonesDia.forEach((b) => b.addEventListener("click", () => {
+    botonesDia.forEach((x) => x.setAttribute("aria-selected", x === b ? "true" : "false"));
+    pintarDia(+b.dataset.dia);
+  }));
+  pintarDia(0);
+
+  /* ---------- Formulario: abre WhatsApp con el mensaje escrito ---------- */
+  const form = $("form-contacto");
+  const estado = $("c-estado");
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nombre = form.nombre.value.trim();
+    if (!nombre) {
+      estado.hidden = false;
+      estado.textContent = "Escribe tu nombre para que sepa quién eres.";
+      form.nombre.focus();
+      return;
+    }
+    const texto = `Hola Pablo, soy ${nombre}. Mi objetivo: ${form.objetivo.value}.` +
+      (form.mensaje.value.trim() ? `\n${form.mensaje.value.trim()}` : "");
+    estado.hidden = true;
+    const enlace = document.createElement("a");
+    enlace.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+    enlace.target = "_blank";
+    enlace.rel = "noopener";
+    enlace.click();
+  });
+
+  /* ---------- Botón flotante: se esconde en la portada y en el contacto ---------- */
+  const flotante = document.querySelector(".flotante");
+  const ocultar = new Set();
+  const vigia = new IntersectionObserver((entradas) => {
+    entradas.forEach((en) => en.isIntersecting ? ocultar.add(en.target) : ocultar.delete(en.target));
+    flotante.classList.toggle("visible", ocultar.size === 0);
+  });
+  vigia.observe(document.querySelector(".portada"));
+  vigia.observe($("contacto"));
+</script>
+</body>
+</html>
