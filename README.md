@@ -59,6 +59,8 @@ Ver [`docs/PUESTA_EN_MARCHA.md`](docs/PUESTA_EN_MARCHA.md): Supabase (Frankfurt)
 | Carpeta | Qué hay |
 | --- | --- |
 | `src/lib/nutrition/` | Todas las fórmulas (sin pantallas), con sus tests |
+| `src/lib/entrenamiento/` | Biblioteca de ejercicios (free-exercise-db, dominio público, traducida), sesiones de fuerza/cardio y fechas de la semana, con tests |
+| `public/ejercicios/` | 2 fotos por ejercicio (inicio y final del movimiento) |
 | `src/app/(app)/` | Las pantallas de la app |
 | `src/components/` | Piezas de pantalla reutilizables (calculadora, gráfica, formularios) |
 | `supabase/migrations/` | Tablas y reglas de seguridad de la base de datos |
