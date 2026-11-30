@@ -14,7 +14,7 @@
 --     del cliente se borra toda la conversación (RGPD).
 -- =============================================================================
 
-create table public.mensajes (
+create table if not exists public.mensajes (
   id uuid primary key default gen_random_uuid(),
   cliente_id uuid not null references public.clientes (id) on delete cascade,
   autor_id uuid references public.perfiles (id) on delete set null,
@@ -26,11 +26,11 @@ create table public.mensajes (
   leido_at timestamptz,
   created_at timestamptz not null default now()
 );
-create index on public.mensajes (cliente_id, created_at);
-create index mensajes_sin_leer on public.mensajes (cliente_id, de_entrenador) where leido_at is null;
+create index if not exists mensajes_cliente_fecha on public.mensajes (cliente_id, created_at);
+create index if not exists mensajes_sin_leer on public.mensajes (cliente_id, de_entrenador) where leido_at is null;
 
 -- Autor, remitente, fecha y "leído" los pone la base de datos al crear el mensaje
-create function public.preparar_mensaje() returns trigger
+create or replace function public.preparar_mensaje() returns trigger
 language plpgsql as $$
 begin
   new.autor_id = auth.uid();
@@ -40,20 +40,26 @@ begin
   return new;
 end $$;
 
+drop trigger if exists mensajes_preparar on public.mensajes;
 create trigger mensajes_preparar before insert on public.mensajes
   for each row execute function public.preparar_mensaje();
 
 alter table public.mensajes enable row level security;
 
+drop policy if exists "entrenador ve mensajes" on public.mensajes;
 create policy "entrenador ve mensajes" on public.mensajes for select
   using (public.es_mi_cliente(cliente_id));
+drop policy if exists "entrenador escribe mensajes" on public.mensajes;
 create policy "entrenador escribe mensajes" on public.mensajes for insert
   with check (public.es_mi_cliente(cliente_id));
+drop policy if exists "entrenador borra mensajes" on public.mensajes;
 create policy "entrenador borra mensajes" on public.mensajes for delete
   using (public.es_mi_cliente(cliente_id));
 
+drop policy if exists "cliente ve sus mensajes" on public.mensajes;
 create policy "cliente ve sus mensajes" on public.mensajes for select
   using (public.soy_cliente(cliente_id));
+drop policy if exists "cliente escribe mensajes" on public.mensajes;
 create policy "cliente escribe mensajes" on public.mensajes for insert
   with check (public.soy_cliente(cliente_id));
 
@@ -62,7 +68,7 @@ revoke update on public.mensajes from authenticated;
 grant select, insert, delete on public.mensajes to authenticated;
 
 -- Marca como leídos los mensajes que ha escrito la otra parte en esta conversación
-create function public.marcar_mensajes_leidos(p_cliente uuid) returns void
+create or replace function public.marcar_mensajes_leidos(p_cliente uuid) returns void
 language plpgsql security definer set search_path = public as $$
 begin
   if public.es_mi_cliente(p_cliente) then
