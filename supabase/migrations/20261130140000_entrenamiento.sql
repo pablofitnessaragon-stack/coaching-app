@@ -15,7 +15,7 @@
 -- =============================================================================
 
 -- ¿El usuario conectado es cliente (con acceso) de este entrenador?
-create function public.es_mi_entrenador(p_entrenador uuid) returns boolean
+create or replace function public.es_mi_entrenador(p_entrenador uuid) returns boolean
 language sql stable security definer set search_path = public as $$
   select exists (
     select 1 from public.clientes
@@ -24,7 +24,7 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- ---------- Ejercicios propios del entrenador ----------
-create table public.ejercicios_propios (
+create table if not exists public.ejercicios_propios (
   id uuid primary key default gen_random_uuid(),
   entrenador_id uuid not null references public.perfiles (id) on delete cascade default auth.uid(),
   nombre text not null check (char_length(trim(nombre)) between 2 and 120),
@@ -34,10 +34,10 @@ create table public.ejercicios_propios (
   video_url text check (video_url is null or video_url ~ '^https://'),
   created_at timestamptz not null default now()
 );
-create index on public.ejercicios_propios (entrenador_id);
+create index if not exists ejercicios_propios_entrenador_idx on public.ejercicios_propios (entrenador_id);
 
 -- ---------- Plantillas ----------
-create table public.plantillas_entrenamiento (
+create table if not exists public.plantillas_entrenamiento (
   id uuid primary key default gen_random_uuid(),
   entrenador_id uuid not null references public.perfiles (id) on delete cascade default auth.uid(),
   titulo text not null check (char_length(trim(titulo)) between 2 and 80),
@@ -47,12 +47,13 @@ create table public.plantillas_entrenamiento (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
-create index on public.plantillas_entrenamiento (entrenador_id);
+create index if not exists plantillas_entrenamiento_entrenador_idx on public.plantillas_entrenamiento (entrenador_id);
+drop trigger if exists plantillas_updated_at on public.plantillas_entrenamiento;
 create trigger plantillas_updated_at before update on public.plantillas_entrenamiento
   for each row execute function public.tocar_updated_at();
 
 -- ---------- Entrenamientos de cada cliente ----------
-create table public.entrenamientos (
+create table if not exists public.entrenamientos (
   id uuid primary key default gen_random_uuid(),
   cliente_id uuid not null references public.clientes (id) on delete cascade,
   fecha date not null,
@@ -68,7 +69,8 @@ create table public.entrenamientos (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
-create index on public.entrenamientos (cliente_id, fecha);
+create index if not exists entrenamientos_cliente_fecha_idx on public.entrenamientos (cliente_id, fecha);
+drop trigger if exists entrenamientos_updated_at on public.entrenamientos;
 create trigger entrenamientos_updated_at before update on public.entrenamientos
   for each row execute function public.tocar_updated_at();
 
@@ -77,23 +79,28 @@ alter table public.ejercicios_propios enable row level security;
 alter table public.plantillas_entrenamiento enable row level security;
 alter table public.entrenamientos enable row level security;
 
+drop policy if exists "entrenador gestiona sus ejercicios" on public.ejercicios_propios;
 create policy "entrenador gestiona sus ejercicios" on public.ejercicios_propios for all
   using (entrenador_id = auth.uid() and public.es_entrenador())
   with check (entrenador_id = auth.uid() and public.es_entrenador());
+drop policy if exists "cliente ve los ejercicios de su entrenador" on public.ejercicios_propios;
 create policy "cliente ve los ejercicios de su entrenador" on public.ejercicios_propios for select
   using (public.es_mi_entrenador(entrenador_id));
 
+drop policy if exists "entrenador gestiona sus plantillas" on public.plantillas_entrenamiento;
 create policy "entrenador gestiona sus plantillas" on public.plantillas_entrenamiento for all
   using (entrenador_id = auth.uid() and public.es_entrenador())
   with check (entrenador_id = auth.uid() and public.es_entrenador());
 
+drop policy if exists "entrenador gestiona entrenamientos" on public.entrenamientos;
 create policy "entrenador gestiona entrenamientos" on public.entrenamientos for all
   using (public.es_mi_cliente(cliente_id)) with check (public.es_mi_cliente(cliente_id));
+drop policy if exists "cliente ve sus entrenamientos" on public.entrenamientos;
 create policy "cliente ve sus entrenamientos" on public.entrenamientos for select
   using (public.soy_cliente(cliente_id));
 
 -- ---------- El cliente apunta lo que ha hecho ----------
-create function public.registrar_entreno(
+create or replace function public.registrar_entreno(
   p_entreno uuid,
   p_hechos smallint[],
   p_sensacion smallint,
