@@ -10,7 +10,7 @@ aviso de cookies).
 | `index.html` | La web |
 | `aviso-legal.html`, `privacidad.html`, `cookies.html` | Textos legales (LSSI y RGPD) |
 | `estilos.css` | Colores y letras de todas las páginas |
-| `img/`, `fuentes/` | Fotos y letras (Archivo y Big Shoulders Display, licencia libre OFL) |
+| `img/`, `fuentes/` | Fotos y letras (Archivo y Big Shoulders Display, licencia libre OFL). Las fotos de `img/ejercicios/` son de free-exercise-db (dominio público), las mismas que usa la app |
 
 ## Antes de publicar: rellenar los huecos
 
