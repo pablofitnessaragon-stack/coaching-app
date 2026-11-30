@@ -6,6 +6,7 @@ import { crearClienteServidor } from "./supabase/server";
 import type { ConfigPlan } from "./nutrition/plan";
 import type { Objetivo, Sexo, TipoDia } from "./nutrition/tipos";
 import type { EstiloVida } from "./nutrition/gasto-total";
+import type { TemaMensaje } from "./mensajes";
 
 export interface Cliente {
   id: string;
@@ -208,4 +209,65 @@ export async function obtenerMedidas(clienteId: string): Promise<Medida[]> {
     .eq("cliente_id", clienteId)
     .order("fecha");
   return ((data as Medida[]) ?? []).map((m) => num(m, ["cuello_cm", "cintura_cm", "cadera_cm", "pecho_cm", "brazo_cm", "muslo_cm", "grasa_pct"]));
+}
+
+/* ---------- Mensajes entre entrenador y cliente ---------- */
+
+export interface Mensaje {
+  id: string;
+  cliente_id: string;
+  de_entrenador: boolean;
+  texto: string;
+  tema: TemaMensaje;
+  fecha: string | null;
+  leido_at: string | null;
+  created_at: string;
+}
+
+/** Conversación de un cliente, de la más antigua a la más reciente (las últimas 300). */
+export async function obtenerMensajes(clienteId: string): Promise<Mensaje[]> {
+  const supabase = await crearClienteServidor();
+  const { data } = await supabase
+    .from("mensajes")
+    .select("id, cliente_id, de_entrenador, texto, tema, fecha, leido_at, created_at")
+    .eq("cliente_id", clienteId)
+    .order("created_at", { ascending: false })
+    .limit(300);
+  return ((data as Mensaje[]) ?? []).reverse();
+}
+
+/**
+ * Mensajes sin leer que le han escrito al usuario conectado, por cliente.
+ * Para el entrenador: los que le han escrito sus clientes. Para el cliente:
+ * los que le ha escrito su entrenador. (Las reglas RLS ya filtran por persona.)
+ */
+export async function contarSinLeer(soyEntrenador: boolean): Promise<Record<string, number>> {
+  const supabase = await crearClienteServidor();
+  const { data } = await supabase
+    .from("mensajes")
+    .select("cliente_id")
+    .is("leido_at", null)
+    .eq("de_entrenador", !soyEntrenador);
+  const cuenta: Record<string, number> = {};
+  for (const m of (data as { cliente_id: string }[]) ?? []) cuenta[m.cliente_id] = (cuenta[m.cliente_id] ?? 0) + 1;
+  return cuenta;
+}
+
+/** Último mensaje de cada conversación (para la bandeja del entrenador). */
+export async function ultimosMensajes(): Promise<Record<string, Mensaje>> {
+  const supabase = await crearClienteServidor();
+  const { data } = await supabase
+    .from("mensajes")
+    .select("id, cliente_id, de_entrenador, texto, tema, fecha, leido_at, created_at")
+    .order("created_at", { ascending: false })
+    .limit(1000);
+  const ultimo: Record<string, Mensaje> = {};
+  for (const m of (data as Mensaje[]) ?? []) ultimo[m.cliente_id] ??= m;
+  return ultimo;
+}
+
+/** Marca como leído lo que ha escrito la otra parte en esta conversación. */
+export async function marcarLeidos(clienteId: string) {
+  const supabase = await crearClienteServidor();
+  await supabase.rpc("marcar_mensajes_leidos", { p_cliente: clienteId });
 }

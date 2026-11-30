@@ -53,6 +53,10 @@ comentarios del código y documentación están en **español**. Unidades: kg, c
   y `entrenamientos` por cliente y día (bloques fuerza/cardio en JSON, validados con `esquemaSesion` en
   `rutina.ts`). El cliente solo lee sus entrenos y apunta lo hecho con `registrar_entreno()` (hechos,
   sensación 1-5, comentario, terminado). Un día "es de entreno" si hay fila en `entrenamientos`.
+- **Mensajes:** tabla `mensajes` (una conversación por cliente, con `tema` y `fecha` opcionales para notas
+  ligadas a objetivos, dieta, entreno o un día concreto). Autor y remitente los pone la base de datos; nadie
+  edita; solo el entrenador borra; "leído" con `marcar_mensajes_leidos`. El cliente tiene "notas rápidas"
+  (`src/lib/mensajes.ts`) en el portal. Las pantallas se refrescan solas cada 20 s (sin tiempo real).
 - **Datos de ejemplo:** 4 clientes ficticios (`src/lib/ejemplos.ts`), marcados `es_ejemplo`.
 
 ## Fases
