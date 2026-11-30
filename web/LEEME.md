@@ -1,23 +1,33 @@
 # Web pública (Pablo Fitness)
 
-Página para captar clientes. Es independiente de la app de gestión: un solo
-archivo `index.html` con sus fotos en `img/`, sin nada que instalar.
+Página para captar clientes. Es independiente de la app de gestión: HTML y CSS
+sin nada que instalar. Las letras y las fotos están dentro de la carpeta, así
+que la web no se conecta a Google ni a nadie al abrirla (por eso no necesita
+aviso de cookies).
 
-## Qué falta rellenar
+| Archivo | Qué es |
+|---|---|
+| `index.html` | La web |
+| `aviso-legal.html`, `privacidad.html`, `cookies.html` | Textos legales (LSSI y RGPD) |
+| `estilos.css` | Colores y letras de todas las páginas |
+| `img/`, `fuentes/` | Fotos y letras (Archivo y Big Shoulders Display, licencia libre OFL) |
 
-1. **WhatsApp:** en `index.html`, al final, `const WHATSAPP = "";` → pon tu número
-   con prefijo y sin espacios, por ejemplo `"34600111222"`.
-2. **Texto "Sobre mí":** es un borrador; cámbialo por tu historia y tu formación.
-3. **Aviso legal y política de privacidad:** obligatorios en España para una web
-   de negocio (LSSI y RGPD). Hay que añadir esas dos páginas antes de anunciarla.
+## Antes de publicar: rellenar los huecos
+
+Los huecos se ven en amarillo, entre corchetes. Para encontrarlos todos busca `hueco`.
+
+1. **Textos legales:** nombre y apellidos, NIF, domicilio, email, teléfono,
+   dominio y fecha (en `aviso-legal.html`, `privacidad.html`, `cookies.html`).
+2. **WhatsApp:** al final de `index.html`, `const WHATSAPP = "";` → tu número con
+   prefijo y sin espacios, por ejemplo `"34600111222"`.
+3. **Sobre mí:** el texto de `index.html` es un borrador; cámbialo por tu historia.
+
+Los textos legales son una plantilla razonable para un autónomo que trabaja
+online, pero no son asesoramiento jurídico: conviene que los revise un gestor o
+abogado, sobre todo la parte de datos de salud.
 
 ## Cómo publicarla (Vercel, gratis)
 
 En Vercel: Add New → Project → este mismo repositorio → en "Root Directory"
 elige `web` → Framework: "Other" → Deploy. Queda como un proyecto aparte de la
-app, y luego se le puede poner un dominio propio (por ejemplo pablofitness.es).
-
-## Fotos
-
-- `img/hero.jpg` y `img/pablo.jpg`: fotos del gimnasio teñidas en rojo y negro.
-- `img/app-*.jpg`: capturas de la app con clientes de ejemplo.
+app y luego se le puede poner un dominio propio (por ejemplo pablofitness.es).
