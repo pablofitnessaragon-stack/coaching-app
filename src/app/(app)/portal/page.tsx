@@ -1,16 +1,18 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { usuarioActual } from "@/lib/auth";
-import Link from "next/link";
 import { contarSinLeer, listarClientes, obtenerMensajes, obtenerPesos, obtenerPlanes } from "@/lib/datos";
 import { RITMO_POR_DEFECTO } from "@/lib/nutrition/peso";
 import { NOMBRE_OBJETIVO } from "@/lib/nutrition/tipos";
 import GraficaPeso from "@/components/GraficaPeso";
 import TablaObjetivos from "@/components/TablaObjetivos";
+import { obtenerComidas, obtenerDiasConEntreno, obtenerTiposDia, objetivosPorTipo, tipoDiaDe } from "@/lib/diario-datos";
+import { hoyEnEspana, sumarDias, sumarValores } from "@/lib/nutrition/diario";
 import { obtenerEntrenos } from "@/lib/entrenamiento/datos";
 import { NOMBRE_TIPO, resumenSesion } from "@/lib/entrenamiento/rutina";
 import Conversacion from "@/components/Conversacion";
 import FormMensaje from "@/components/FormMensaje";
-import { hoyIso } from "@/components/ui";
+import { fmtNum, hoyIso } from "@/components/ui";
 import { enviarMensaje } from "../mensajes/acciones";
 
 export const metadata = { title: "Mi espacio" };
@@ -38,17 +40,24 @@ export default async function Portal() {
     );
   }
 
-  const hoy = hoyIso();
-  const [pesos, planes, entrenosHoy, mensajes, sinLeer] = await Promise.all([
+  const hoy = hoyEnEspana();
+  const [pesos, planes, entrenosHoy, mensajes, sinLeer, comidasHoy, tiposHoy, conEntreno] = await Promise.all([
     obtenerPesos([ficha.id]),
     obtenerPlanes([ficha.id], true),
     obtenerEntrenos(ficha.id, hoy, hoy),
     obtenerMensajes(ficha.id),
     contarSinLeer(false),
+    obtenerComidas(ficha.id, hoy, hoy),
+    obtenerTiposDia(ficha.id, hoy, hoy),
+    obtenerDiasConEntreno(ficha.id, sumarDias(hoy, -6), sumarDias(hoy, 6)),
   ]);
   const nuevos = sinLeer[ficha.id] ?? 0;
   const registros = pesos.map((p) => ({ fecha: p.fecha, pesoKg: p.peso_kg }));
   const plan = planes[0];
+  // Comidas de hoy frente al objetivo de hoy
+  const kcalHoy = sumarValores(comidasHoy).kcal;
+  const tipoHoy = plan ? tipoDiaDe(hoy, tiposHoy, conEntreno, plan.objetivos_dia.map((o) => o.tipo_dia)) : null;
+  const objetivoHoy = plan && tipoHoy ? objetivosPorTipo(plan.objetivos_dia)[tipoHoy] : undefined;
 
   return (
     <div className="mx-auto max-w-3xl space-y-4">
@@ -72,6 +81,23 @@ export default async function Portal() {
           ))
         )}
       </Link>
+      {/* Diario de comidas */}
+      <section className="tarjeta flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h2 className="subtitulo">Comidas de hoy</h2>
+          <p className="text-sm text-slate-500">
+            {comidasHoy.length === 0
+              ? "Aún no has apuntado nada hoy."
+              : <><b className="text-slate-800">{fmtNum(kcalHoy)} kcal</b>{objetivoHoy ? ` de ${fmtNum(objetivoHoy.kcal)}` : ""} · {comidasHoy.length} alimentos</>}
+          </p>
+          {objetivoHoy && (
+            <div className="mt-2 h-2 w-56 max-w-full overflow-hidden rounded-full bg-slate-100">
+              <div className="h-full rounded-full degradado-marca" style={{ width: `${Math.min(100, (kcalHoy / objetivoHoy.kcal) * 100)}%` }} />
+            </div>
+          )}
+        </div>
+        <Link href="/portal/comidas" className="boton">Apuntar comida</Link>
+      </section>
       <section className="tarjeta space-y-3">
         <div className="flex items-center gap-2">
           <h2 className="subtitulo">Habla con tu entrenador</h2>

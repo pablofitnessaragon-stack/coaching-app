@@ -30,6 +30,7 @@ export default async function LayoutApp({ children }: LayoutProps<"/">) {
             <nav className="flex min-w-0 gap-0.5 overflow-x-auto text-sm font-medium sm:gap-1">
               <Link href="/clientes" className="whitespace-nowrap rounded-lg px-2 py-1.5 hover:bg-slate-100 sm:px-3">Clientes</Link>
               <Link href="/entrenamiento" className="whitespace-nowrap rounded-lg px-2 py-1.5 hover:bg-slate-100 sm:px-3">Entrenamiento</Link>
+              <Link href="/portal/comidas" className="whitespace-nowrap rounded-lg px-2 py-1.5 hover:bg-slate-100 sm:px-3">Comidas</Link>
               {enlaceMensajes}
               <Link href="/ajustes" className="whitespace-nowrap rounded-lg px-2 py-1.5 hover:bg-slate-100 sm:px-3">Ajustes</Link>
             </nav>
@@ -38,6 +39,7 @@ export default async function LayoutApp({ children }: LayoutProps<"/">) {
             <nav className="flex min-w-0 gap-0.5 overflow-x-auto text-sm font-medium sm:gap-1">
               <Link href="/portal" className="whitespace-nowrap rounded-lg px-2 py-1.5 hover:bg-slate-100 sm:px-3">Mi espacio</Link>
               <Link href="/portal/entrenamiento" className="whitespace-nowrap rounded-lg px-2 py-1.5 hover:bg-slate-100 sm:px-3">Entrenamiento</Link>
+              <Link href="/portal/comidas" className="whitespace-nowrap rounded-lg px-2 py-1.5 hover:bg-slate-100 sm:px-3">Comidas</Link>
               {enlaceMensajes}
             </nav>
           )}

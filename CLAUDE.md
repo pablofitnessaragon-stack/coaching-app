@@ -46,6 +46,14 @@ comentarios del código y documentación están en **español**. Unidades: kg, c
   con báscula/DEXA). El % de grasa se ESTIMA con la fórmula de la Marina (`nutrition/grasa.ts`, cuello +
   cintura + cadera en mujeres + altura) al mostrarlo, no se guarda. En el alta, la báscula manda sobre la estimación. Las apunta el entrenador en Progreso
   o el cliente (portal, políticas ya puestas); las del formulario de alta pasan aquí al crear la ficha.
+- **Diario de comidas (portal):** el cliente apunta lo que come en `/portal/comidas` (gramos o medidas
+  caseras: puñado, palma, puño, pulgar, cucharada, unidad...) y ve kcal/macros frente al objetivo del día
+  (verde ±10 %, ámbar si se desvía; fibra solo "falta"). El entrenador lo ve en Ficha → pestaña Comidas
+  (14 días + detalle). Base de alimentos comunes EN EL CÓDIGO (`src/lib/alimentos/base.ts`, BEDCA/USDA,
+  carbohidratos sin fibra, test que comprueba kcal ≈ 4P+4C+9G+2F+7·alcohol); los creados por cada uno en
+  `alimentos_propios`. Las kcal se calculan en el servidor (`diario-acciones.ts`) y se guardan ya calculadas
+  en `comidas_registradas` (el historial no cambia). Tipo de día en `dias_diario`; si no está, se deduce de
+  `entrenamientos` (módulo de entrenamiento) o se usa el primero del plan. Cálculos en `nutrition/diario.ts`.
 - **Entrenamiento (fuerza y cardio):** biblioteca común de 173 ejercicios en código
   (`src/lib/entrenamiento/biblioteca-datos.ts`, de free-exercise-db, dominio público, textos en español) con
   2 fotos por ejercicio en `public/ejercicios/<id>/` que se alternan para verse animadas. El entrenador

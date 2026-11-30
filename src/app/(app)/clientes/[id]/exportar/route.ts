@@ -12,7 +12,7 @@ export async function GET(_: Request, ctx: RouteContext<"/clientes/[id]/exportar
   const supabase = await crearClienteServidor();
   const { data: cliente } = await supabase.from("clientes").select("*").eq("id", id).maybeSingle();
   if (!cliente) return NextResponse.json({ error: "No encontrado" }, { status: 404 });
-  const [notas, pesos, planes, alta, medidas, entrenamientos, mensajes] = await Promise.all([
+  const [notas, pesos, planes, alta, medidas, entrenamientos, mensajes, comidas, diasDiario, alimentosPropios] = await Promise.all([
     supabase.from("notas_cliente").select("texto, created_at").eq("cliente_id", id).order("created_at"),
     supabase.from("registros_peso").select("fecha, peso_kg, nota").eq("cliente_id", id).order("fecha"),
     supabase.from("planes_nutricionales").select("created_at, motivo, activo, config, datos_cliente, media_semanal_kcal, objetivos_dia(*)").eq("cliente_id", id).order("created_at"),
@@ -20,6 +20,10 @@ export async function GET(_: Request, ctx: RouteContext<"/clientes/[id]/exportar
     supabase.from("medidas").select("fecha, cuello_cm, cintura_cm, cadera_cm, pecho_cm, brazo_cm, muslo_cm, grasa_pct, grasa_metodo, nota").eq("cliente_id", id).order("fecha"),
     supabase.from("entrenamientos").select("fecha, titulo, tipo, notas, ejercicios, hechos, sensacion, comentario_cliente, completado_en").eq("cliente_id", id).order("fecha"),
     supabase.from("mensajes").select("created_at, de_entrenador, tema, fecha, texto, leido_at").eq("cliente_id", id).order("created_at"),
+    // Diario de comidas
+    supabase.from("comidas_registradas").select("fecha, comida, nombre, gramos, medida, kcal, proteina_g, carbohidratos_g, grasa_g, fibra_g").eq("cliente_id", id).order("fecha"),
+    supabase.from("dias_diario").select("fecha, tipo_dia").eq("cliente_id", id).order("fecha"),
+    supabase.from("alimentos_propios").select("nombre, marca, kcal, proteina_g, carbohidratos_g, grasa_g, fibra_g, racion_nombre, racion_g").eq("cliente_id", id),
   ]);
   const cuerpo = {
     exportado: new Date().toISOString(),
@@ -31,6 +35,9 @@ export async function GET(_: Request, ctx: RouteContext<"/clientes/[id]/exportar
     formulario_alta: alta.data,
     entrenamientos: entrenamientos.data,
     mensajes: mensajes.data,
+    diario_comidas: comidas.data,
+    tipos_de_dia: diasDiario.data,
+    alimentos_creados: alimentosPropios.data,
   };
   const nombre = String(cliente.nombre).normalize("NFD").replace(/[^\w]+/g, "-").toLowerCase();
   return new NextResponse(JSON.stringify(cuerpo, null, 2), {

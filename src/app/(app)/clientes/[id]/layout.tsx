@@ -33,6 +33,7 @@ export default async function LayoutCliente({ children, params }: LayoutProps<"/
         pestanas={[
           { ruta: "", texto: "Resumen" },
           { ruta: "/progreso", texto: "Progreso" },
+          { ruta: "/comidas", texto: "Comidas" },
           { ruta: "/entrenamiento", texto: "Entrenamiento" },
           { ruta: "/calculadora", texto: "Calculadora" },
           { ruta: "/mensajes", texto: sinLeer[id] ? `Mensajes (${sinLeer[id]})` : "Mensajes" },
