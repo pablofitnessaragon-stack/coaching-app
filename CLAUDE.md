@@ -46,6 +46,10 @@ comentarios del código y documentación están en **español**. Unidades: kg, c
   con báscula/DEXA). El % de grasa se ESTIMA con la fórmula de la Marina (`nutrition/grasa.ts`, cuello +
   cintura + cadera en mujeres + altura) al mostrarlo, no se guarda. En el alta, la báscula manda sobre la estimación. Las apunta el entrenador en Progreso
   o el cliente (portal, políticas ya puestas); las del formulario de alta pasan aquí al crear la ficha.
+- **Mensajes:** tabla `mensajes` (una conversación por cliente, con `tema` y `fecha` opcionales para notas
+  ligadas a objetivos, dieta, entreno o un día concreto). Autor y remitente los pone la base de datos; nadie
+  edita; solo el entrenador borra; "leído" con `marcar_mensajes_leidos`. El cliente tiene "notas rápidas"
+  (`src/lib/mensajes.ts`) en el portal. Las pantallas se refrescan solas cada 20 s (sin tiempo real).
 - **Datos de ejemplo:** 4 clientes ficticios (`src/lib/ejemplos.ts`), marcados `es_ejemplo`.
 
 ## Fases

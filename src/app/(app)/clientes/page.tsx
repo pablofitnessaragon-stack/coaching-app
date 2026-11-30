@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { exigirEntrenador } from "@/lib/auth";
-import { listarClientes, listarFormulariosAlta, obtenerPesos, obtenerPlanes } from "@/lib/datos";
+import { contarSinLeer, listarClientes, listarFormulariosAlta, obtenerPesos, obtenerPlanes } from "@/lib/datos";
 import { resumirCliente } from "@/lib/resumen";
 import { NOMBRE_OBJETIVO } from "@/lib/nutrition/tipos";
 import { Cambio, EtiquetaRitmo, Insignia, fmtNum } from "@/components/ui";
@@ -11,7 +11,8 @@ export default async function PaginaClientes() {
   await exigirEntrenador();
   const clientes = await listarClientes();
   const ids = clientes.map((c) => c.id);
-  const [pesos, planes, altas] = await Promise.all([obtenerPesos(ids), obtenerPlanes(ids, true), listarFormulariosAlta()]);
+  const [pesos, planes, altas, sinLeer] = await Promise.all([obtenerPesos(ids), obtenerPlanes(ids, true), listarFormulariosAlta(), contarSinLeer(true)]);
+  const totalSinLeer = Object.values(sinLeer).reduce((a, b) => a + b, 0);
   const altasRecibidas = altas.filter((a) => a.estado === "recibido").length;
 
   return (
@@ -28,6 +29,12 @@ export default async function PaginaClientes() {
       {altasRecibidas > 0 && (
         <Link href="/clientes/altas" className="block rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-medium text-amber-900 hover:bg-amber-100">
           📋 Tienes {altasRecibidas === 1 ? "1 formulario de alta nuevo" : `${altasRecibidas} formularios de alta nuevos`} para revisar →
+        </Link>
+      )}
+
+      {totalSinLeer > 0 && (
+        <Link href="/mensajes" className="block rounded-xl border border-marca-100 bg-marca-50 p-3 text-sm font-medium text-marca-700 hover:border-marca-500">
+          💬 Tienes {totalSinLeer === 1 ? "1 mensaje sin leer" : `${totalSinLeer} mensajes sin leer`} de tus clientes →
         </Link>
       )}
 
@@ -76,6 +83,9 @@ export default async function PaginaClientes() {
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <EtiquetaRitmo ritmo={r.ritmo} />
+                    {sinLeer[c.id] > 0 && (
+                      <Insignia clase="bg-marca-600 text-white">💬 {sinLeer[c.id]} sin leer</Insignia>
+                    )}
                     {r.diasSinRegistro != null && r.diasSinRegistro > 7 && (
                       <Insignia clase="bg-red-50 text-red-700">{r.diasSinRegistro} días sin pesarse</Insignia>
                     )}
